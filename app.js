@@ -383,6 +383,97 @@ async function extractXmlFromZugferdPdf(arrayBuffer) {
 }
 
 // ---------- SaxonJS 2.7 Schematron Execution ----------
+// ---------- Friendly Rule Translations & Clean XML Paths ----------
+const BR_DE_MESSAGES = {
+  "BR-DE-1": {
+    en: "Missing Leitweg-ID / Buyer Reference (BT-10): German public-sector invoices require a valid buyer reference.",
+    de: "Fehlende Leitweg-ID / Käuferreferenz (BT-10): Bei Rechnungen an öffentliche Auftraggeber ist eine gültige Leitweg-ID erforderlich."
+  },
+  "BR-DE-2": {
+    en: "Missing supplier contact info (BG-6): Name, phone number, and email address are required for the seller contact.",
+    de: "Fehlende Kontaktangaben des Lieferanten (BG-6): Name, Telefonnummer und E-Mail-Adresse sind Pflicht."
+  },
+  "BR-DE-3": {
+    en: "Invalid supplier country code (BT-40): Must be a valid ISO 3166-1 alpha-2 country code (e.g. DE).",
+    de: "Ungültiger Ländercode des Lieferanten (BT-40): Erforderlich ist ein gültiger ISO-Code (z. B. DE)."
+  },
+  "BR-DE-4": {
+    en: "Invalid buyer country code (BT-55): Must be a valid ISO 3166-1 alpha-2 country code (e.g. DE).",
+    de: "Ungültiger Ländercode des Empfängers (BT-55): Erforderlich ist ein gültiger ISO-Code (z. B. DE)."
+  },
+  "BR-DE-5": {
+    en: "Missing supplier electronic address (BT-34): An EAS endpoint identifier (e.g. email or Peppol ID) is required.",
+    de: "Fehlende elektronische Adresse des Lieferanten (BT-34): Eine EAS-Kennung (z. B. E-Mail oder Peppol-ID) ist erforderlich."
+  },
+  "BR-DE-6": {
+    en: "Missing buyer electronic address (BT-49): An EAS endpoint identifier is required for the buyer.",
+    de: "Fehlende elektronische Adresse des Empfängers (BT-49): Eine EAS-Kennung ist erforderlich."
+  },
+  "BR-DE-7": {
+    en: "Missing supplier VAT ID or tax number (BT-31 / BT-32): At least one valid tax identifier is required.",
+    de: "Fehlende USt-IdNr. oder Steuernummer des Lieferanten (BT-31 / BT-32)."
+  },
+  "BR-DE-15": {
+    en: "Missing payment terms (BT-20): Human-readable payment terms or due-date text are required.",
+    de: "Fehlende Zahlungsbedingungen (BT-20): Textliche Zahlungsbedingungen sind erforderlich."
+  },
+  "BR-DE-16": {
+    en: "Missing invoice line item (BG-25): At least one invoice line is required.",
+    de: "Fehlende Rechnungsposition (BG-25): Es muss mindestens eine Position vorhanden sein."
+  },
+  "BR-DE-17": {
+    en: "Invalid invoice type code (BT-3): Must be an allowed XRechnung document type code (e.g. 380, 381, 384, 389).",
+    de: "Ungültige Dokumentart (BT-3): Es wird ein zulässiger XRechnung-Code (z. B. 380, 381, 384, 389) erwartet."
+  },
+  "BR-DE-18": {
+    en: "Missing or invalid remittance information (BT-83): Check the payment reference / Verwendungszweck.",
+    de: "Fehlender oder ungültiger Verwendungszweck (BT-83)."
+  },
+  "BR-DE-19": {
+    en: "Invalid or missing IBAN (BT-84): When SEPA credit transfer (Code 58) is used (BT-81), a valid IBAN is required.",
+    de: "Ungültige oder fehlende IBAN (BT-84): Bei Zahlungsart SEPA (Code 58, BT-81) ist eine gültige IBAN erforderlich."
+  },
+  "BR-DE-20": {
+    en: "Invalid BIC (BT-86): Check the Bank Identifier Code format.",
+    de: "Ungültiger BIC (BT-86): Bitte das Format des Bank-Identifiers prüfen."
+  },
+  "BR-DE-21": {
+    en: "Missing seller tax registration scheme (BT-31-1): Specify VA (VAT) or FC (tax number).",
+    de: "Fehlendes Schema bei der Steuerregistrierung des Lieferanten (BT-31-1): VA oder FC angeben."
+  },
+  "BR-DE-23": {
+    en: "Invalid VAT category code (BT-151): Check the tax category code on line items or VAT breakdown.",
+    de: "Ungültiger Umsatzsteuer-Code (BT-151) bei Positionen oder Steueraufschlüsselung."
+  },
+  "BR-DE-26": {
+    en: "Invalid invoice currency (BT-5): Check the currency code against XRechnung rules.",
+    de: "Ungültige Rechnungswährung (BT-5): Währungscode gegen XRechnung prüfen."
+  }
+};
+
+function cleanXPath(rawLoc) {
+  if (!rawLoc) return "";
+  const cleaned = rawLoc
+    .replace(/\/?Q\{[^}]+\}/g, " → ")
+    .replace(/^ → /, "")
+    .replace(/\[\d+\]/g, "")
+    .replace(/\/+/g, " → ");
+  return cleaned.length > 140 ? "…" + cleaned.slice(-137) : cleaned;
+}
+
+function formatFindingMessage(item) {
+  const ruleId = (item.id || "").toUpperCase();
+  const mapped = BR_DE_MESSAGES[ruleId];
+  if (mapped && mapped[currentLang]) {
+    return mapped[currentLang];
+  }
+  const raw = (item.message || "").replace(/^\[[^\]]+\]\s*/, "").trim();
+  if (currentLang === "en" && ruleId.startsWith("BR-DE-")) {
+    return `German XRechnung rule ${ruleId} (official text is German-only): ${raw}`;
+  }
+  return raw;
+}
+
 function parseSvrl(svrlText, stageLabel) {
   const parser = new DOMParser();
   const svrlDoc = parser.parseFromString(svrlText, "application/xml");
@@ -609,12 +700,14 @@ function renderReport(rep) {
             : item.severity === "warning"
             ? t().sevWarning
             : t().sevInfo;
+        const friendlyMsg = formatFindingMessage(item);
+        const cleanLoc = cleanXPath(item.location);
         return `<tr>
           <td><span class="badge ${cls}">${escapeHtml(sevLabel)}</span></td>
           <td><strong>${escapeHtml(item.id)}</strong></td>
           <td>${escapeHtml(item.stage)}</td>
-          <td>${escapeHtml(item.message)}${
-          item.location ? `<code class="loc-code">${escapeHtml(item.location)}</code>` : ""
+          <td>${escapeHtml(friendlyMsg)}${
+          cleanLoc ? `<code class="loc-code" title="${escapeHtml(item.location)}">${escapeHtml(cleanLoc)}</code>` : ""
         }</td>
         </tr>`;
       })
