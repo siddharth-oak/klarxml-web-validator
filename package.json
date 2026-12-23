@@ -1,0 +1,14 @@
+{
+  "name": "klarxml-web-validator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "100% browser-local XRechnung (CII/UBL) & ZUGFeRD validator for KlarXML websites",
+  "scripts": {
+    "build": "node scripts/build_rules.mjs"
+  },
+  "devDependencies": {
+    "pdfjs-dist": "^4.10.38",
+    "saxon-js": "^2.7.0",
+    "xslt3": "^2.7.0"
+  }
+}

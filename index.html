@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KlarXML — Kostenloser XRechnung &amp; ZUGFeRD Prüfer (100 % Lokal)</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">KX</span>
+        <div>
+          <h1 data-i18n="appTitle">KlarXML E-Rechnungs-Prüfer</h1>
+          <p data-i18n="appSubtitle">XRechnung (CII / UBL 2.1) &amp; ZUGFeRD / Factur-X PDF direkt im Browser prüfen</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="privacy-pill" data-i18n="privacyBadge">🔒 100 % lokal im Browser — kein Upload</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="de">DE</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="setupNotice" class="notice hidden" role="alert"></div>
+
+    <section class="card">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload XML or ZUGFeRD PDF">
+        <div class="drop-icon" aria-hidden="true">📥</div>
+        <p class="drop-title" data-i18n="dropTitle">E-Rechnung hier ablegen oder Datei auswählen</p>
+        <p class="drop-sub" data-i18n="dropSub">Unterstützt XRechnung (.xml in CII / UBL 2.1) sowie ZUGFeRD / Factur-X (.pdf). Ihre Datei verlässt niemals Ihr Gerät.</p>
+        <button type="button" id="browseBtn" class="btn btn-primary" data-i18n="browseBtn">Datei auswählen</button>
+        <input type="file" id="fileInput" accept=".xml,.pdf,application/xml,text/xml,application/pdf" class="hidden" />
+        <div class="format-chips">
+          <span class="chip">XRechnung 3.0 (CII)</span>
+          <span class="chip">XRechnung 3.0 (UBL 2.1)</span>
+          <span class="chip">ZUGFeRD / Factur-X PDF</span>
+          <span class="chip">EN 16931 + BR-DE</span>
+        </div>
+      </div>
+
+      <div class="status-bar">
+        <span id="rulesetBadge" data-i18n="rulesetLoading">Regelwerk wird geladen …</span>
+        <span data-i18n="noServerNote">Offline-fähig · keine Cookies · keine Server-Speicherung</span>
+      </div>
+    </section>
+
+    <section id="loadingCard" class="card hidden" aria-live="polite">
+      <div class="spinner-box">
+        <div class="spinner" aria-hidden="true"></div>
+        <span id="loadingText" data-i18n="validatingMsg">Prüfe Rechnung lokal gegen EN 16931 &amp; XRechnung-Regeln …</span>
+      </div>
+    </section>
+
+    <section id="resultsArea" class="hidden" aria-live="polite">
+      <div id="verdictCard" class="verdict-card">
+        <div>
+          <h2 id="verdictTitle" class="verdict-title"></h2>
+          <p id="verdictMeta" class="verdict-meta"></p>
+        </div>
+        <div class="kpi-row">
+          <div class="kpi">
+            <div id="kpiErrors" class="kpi-num">0</div>
+            <div class="kpi-lbl" data-i18n="kpiErrors">Fehler</div>
+          </div>
+          <div class="kpi">
+            <div id="kpiWarnings" class="kpi-num">0</div>
+            <div class="kpi-lbl" data-i18n="kpiWarnings">Warnungen</div>
+          </div>
+          <div class="kpi">
+            <div id="kpiAttachments" class="kpi-num">0</div>
+            <div class="kpi-lbl" data-i18n="kpiAttachments">Anhänge</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="zugferdHint" class="notice hidden"></div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2 data-i18n="summaryHeading">Rechnungsübersicht (Sichtprüfung)</h2>
+          <div>
+            <button type="button" id="downloadJsonBtn" class="btn btn-outline" data-i18n="downloadJsonBtn">Prüfbericht (.json)</button>
+            <button type="button" id="resetBtn" class="btn btn-outline" data-i18n="resetBtn">Weitere Datei prüfen</button>
+          </div>
+        </div>
+        <div id="summaryGrid" class="summary-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2 data-i18n="findingsHeading">Prüfergebnisse (EN 16931 &amp; XRechnung BR-DE)</h2>
+        </div>
+        <div id="noFindingsMsg" class="hidden" style="color: var(--pass); font-weight: 600;"></div>
+        <div id="findingsWrap" class="table-wrap hidden">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="thSeverity">Stufe</th>
+                <th data-i18n="thRule">Regel</th>
+                <th data-i18n="thSource">Prüfschritt</th>
+                <th data-i18n="thMessage">Meldung &amp; Position</th>
+              </tr>
+            </thead>
+            <tbody id="findingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <h3 data-i18n="ctaTitle">Mehr als Einzelprüfung? Automatisieren Sie Ihren kompletten E-Rechnungs-Prozess.</h3>
+          <p data-i18n="ctaBody">KlarXML Desktop v2.0 konvertiert ERP-PDFs offline im Stapel zu XRechnung (380/381/389), liefert verbindliche KoSIT-Prüfberichte, schützt vor IBAN-Betrug &amp; Dubletten und archiviert GoBD-konform.</p>
+        </div>
+        <a id="ctaLink" class="btn btn-primary" href="#demo" target="_blank" rel="noopener noreferrer" data-i18n="ctaBtn">KlarXML Live-Demo anfragen</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div data-i18n="disclaimer">
+        Hinweis: Diese kostenlose Browser-Prüfung führt die offiziellen EN-16931- und KoSIT-XRechnung-Geschäftsregeln (Schematron) lokal auf Ihrem Gerät aus (bei ZUGFeRD-PDFs wird das eingebettete XML geprüft, nicht die PDF/A-3-Hülle). Für verbindliche Java-KoSIT-Prüfberichte, Stapelverarbeitung und GoBD-Archivierung nutzen Sie KlarXML Desktop.
+      </div>
+      <div style="margin-top: 6px;">
+        Powered by official <a href="https://github.com/itplr-kosit/validator-configuration-xrechnung" target="_blank" rel="noopener noreferrer">KoSIT XRechnung Rules</a> (Apache 2.0),
+        <a href="https://www.saxonica.com/saxonjs/index.html" target="_blank" rel="noopener noreferrer">SaxonJS 2</a> (&copy; Saxonica Ltd),
+        and <a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a> (Apache 2.0).
+      </div>
+    </footer>
+  </main>
+
+  <script src="./lib/SaxonJS2.rt.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
