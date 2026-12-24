@@ -24,16 +24,16 @@ const I18N = {
     extractingPdfMsg: "Extrahiere eingebettetes XML aus ZUGFeRD / Factur-X PDF …",
     kpiErrors: "Fehler",
     kpiWarnings: "Warnungen",
-    kpiAttachments: "Anhänge (BG-24)",
+    kpiAttachments: "Anhänge",
     summaryHeading: "Rechnungsübersicht (Sichtprüfung)",
     downloadJsonBtn: "Prüfbericht (.json)",
     downloadRepairedBtn: "Repariertes XML herunterladen",
     resetBtn: "Weitere Datei prüfen",
-    findingsHeading: "Prüfergebnisse (EN 16931 & XRechnung BR-DE)",
+    findingsHeading: "Prüfergebnisse — Verständlich erklärt",
     thSeverity: "Stufe",
     thRule: "Regel",
     thSource: "Prüfschritt",
-    thMessage: "Meldung & Position",
+    thMessage: "Problem & Lösung",
     noFindings: "✅ Alle geprüften EN-16931- und XRechnung-Regeln wurden ohne Beanstandungen bestanden.",
     verdictPass: "✅ GÜLTIG — Rechnung besteht alle geprüften Regeln",
     verdictPassWarn: "⚠️ GÜLTIG MIT HINWEISEN — Keine Fehler, aber Warnungen vorhanden",
@@ -65,44 +65,49 @@ const I18N = {
     sevError: "FEHLER",
     sevWarning: "WARNUNG",
     sevInfo: "INFO",
+    howToFixLabel: "So beheben Sie es:",
+    techDetailsToggle: "Technische XML-Details anzeigen",
+    officialRuleLabel: "Offizielle Regel:",
+    xmlPathLabel: "XML-Pfad:",
+    fallbackFixDe: "Prüfen Sie den betroffenen Bereich in Ihrer Rechnungssoftware oder passen Sie die Angabe im Entwurf an.",
     fields: {
-      invoiceNo: "Rechnungsnummer (BT-1)",
-      typeCode: "Dokumenttyp (BT-3)",
-      issueDate: "Rechnungsdatum (BT-2)",
-      dueDate: "Fälligkeitsdatum (BT-9)",
-      seller: "Lieferant (BG-4)",
-      sellerVat: "Lieferanten-USt-IdNr.",
-      buyer: "Empfänger (BG-7)",
-      buyerRef: "Leitweg-ID / Käuferref. (BT-10)",
-      poRef: "Bestellnummer (BT-13)",
+      invoiceNo: "Rechnungsnummer",
+      typeCode: "Dokumentart",
+      issueDate: "Rechnungsdatum",
+      dueDate: "Fälligkeitsdatum",
+      seller: "Lieferant / Rechnungssteller",
+      sellerVat: "USt-IdNr. des Lieferanten",
+      buyer: "Kunde / Rechnungsempfänger",
+      buyerRef: "Käuferreferenz / Leitweg-ID",
+      poRef: "Bestellnummer",
       netTotal: "Nettobetrag",
       taxTotal: "Umsatzsteuer",
       grossTotal: "Bruttobetrag",
-      iban: "Zahlungs-IBAN (BT-84)",
-      attachments: "Eingebettete Anhänge (BG-24)"
+      iban: "IBAN des Lieferanten (Empfängerkonto)",
+      attachments: "Eingebettete Anhänge"
     },
     qfLabels: {
-      buyerRef: "Käuferreferenz / Leitweg-ID (BT-10)",
-      buyerRefHint: "Bei Behörden die Leitweg-ID (z. B. 04011000-12345-03), im B2B z. B. Bestell- oder Kundennummer.",
-      sellerContactName: "Ansprechpartner Lieferant — Name (BT-41)",
-      sellerContactPhone: "Ansprechpartner Lieferant — Telefon (BT-42)",
-      sellerContactEmail: "Ansprechpartner Lieferant — E-Mail (BT-43)",
-      sellerCity: "Ort des Lieferanten (BT-37)",
-      sellerPostcode: "PLZ des Lieferanten (BT-38)",
-      buyerCity: "Ort des Empfängers (BT-52)",
-      buyerPostcode: "PLZ des Empfängers (BT-53)",
-      sellerEndpoint: "Elektronische Adresse Lieferant (BT-34)",
-      sellerEndpointHint: "Meist E-Mail-Adresse (Schema EM) oder Peppol-ID.",
-      buyerEndpoint: "Elektronische Adresse Empfänger (BT-49)",
-      buyerEndpointHint: "Meist Rechnungs-E-Mail (Schema EM) oder Leitweg-ID (Schema 0204).",
-      iban: "Zahlungs-IBAN für SEPA-Überweisung (BT-84)",
-      ibanHint: "Setzt bei Bedarf Zahlungsart 58 (SEPA-Überweisung) und prüft die IBAN-Prüfziffer.",
-      sellerVat: "USt-IdNr. des Lieferanten (BT-31)",
+      buyerRef: "Käuferreferenz / Leitweg-ID (Kundenvorgabe)",
+      buyerRefHint: "Bei Behörden die Leitweg-ID (z. B. 04011000-12345-03); bei Firmen z. B. Bestell- oder Kundennummer.",
+      sellerContactName: "Ansprechpartner des Lieferanten — Name",
+      sellerContactPhone: "Ansprechpartner des Lieferanten — Telefon",
+      sellerContactEmail: "Ansprechpartner des Lieferanten — E-Mail",
+      sellerCity: "Stadt / Ort des Lieferanten",
+      sellerPostcode: "Postleitzahl des Lieferanten",
+      buyerCity: "Stadt / Ort des Kunden",
+      buyerPostcode: "Postleitzahl des Kunden",
+      sellerEndpoint: "E-Rechnungs-Adresse des Lieferanten",
+      sellerEndpointHint: "Meist die Rechnungs-E-Mail des Lieferanten (Schema EM) oder Peppol-ID.",
+      buyerEndpoint: "E-Rechnungs-Adresse des Kunden",
+      buyerEndpointHint: "Meist die Rechnungseingangs-E-Mail des Kunden (Schema EM) oder Leitweg-ID (Schema 0204).",
+      iban: "IBAN des Lieferanten (Empfängerkonto für Überweisung)",
+      ibanHint: "Bankkonto des Rechnungsstellers für SEPA-Überweisung — nicht das Kundenkonto.",
+      sellerVat: "USt-IdNr. des Lieferanten",
       sellerVatHint: "Mit Länderkürzel, z. B. DE123456789.",
-      businessProcess: "Geschäftsprozess-Kennung (BT-23)",
-      businessProcessHint: "Standard für XRechnung 3.0 / Peppol.",
-      specId: "XRechnung Spezifikationskennung (BT-24)",
-      specIdHint: "Offizielle XRechnung-3.0-Kennung."
+      businessProcess: "XRechnung Geschäftsprozess-Kennung",
+      businessProcessHint: "Standardwert für XRechnung 3.0 / Peppol (normalerweise unverändert übernehmen).",
+      specId: "XRechnung 3.0 Versionskennung",
+      specIdHint: "Offizielle Kennung für XRechnung 3.0 (normalerweise unverändert übernehmen)."
     }
   },
   en: {
@@ -121,16 +126,16 @@ const I18N = {
     extractingPdfMsg: "Extracting embedded XML from ZUGFeRD / Factur-X PDF …",
     kpiErrors: "Errors",
     kpiWarnings: "Warnings",
-    kpiAttachments: "Attachments (BG-24)",
+    kpiAttachments: "Attachments",
     summaryHeading: "Invoice Summary (Visual Check)",
     downloadJsonBtn: "Report (.json)",
     downloadRepairedBtn: "Download Repaired XML",
     resetBtn: "Check Another File",
-    findingsHeading: "Validation Findings (EN 16931 & XRechnung BR-DE)",
+    findingsHeading: "Validation Findings — Plain-Language Summary",
     thSeverity: "Severity",
     thRule: "Rule",
     thSource: "Stage",
-    thMessage: "Message & Location",
+    thMessage: "Issue & How to Fix",
     noFindings: "✅ All evaluated EN 16931 and XRechnung business rules passed with zero findings.",
     verdictPass: "✅ VALID — Invoice passed all evaluated rules",
     verdictPassWarn: "⚠️ VALID WITH WARNINGS — No errors, but warnings were raised",
@@ -162,165 +167,358 @@ const I18N = {
     sevError: "ERROR",
     sevWarning: "WARNING",
     sevInfo: "INFO",
+    howToFixLabel: "How to fix:",
+    techDetailsToggle: "Show technical XML details",
+    officialRuleLabel: "Official rule:",
+    xmlPathLabel: "XML path:",
+    fallbackFixEn: "Check the highlighted invoice section in your billing software and update the draft.",
     fields: {
-      invoiceNo: "Invoice Number (BT-1)",
-      typeCode: "Document Type (BT-3)",
-      issueDate: "Issue Date (BT-2)",
-      dueDate: "Due Date (BT-9)",
-      seller: "Supplier (BG-4)",
-      sellerVat: "Supplier VAT ID",
-      buyer: "Buyer (BG-7)",
-      buyerRef: "Buyer Reference / Leitweg-ID (BT-10)",
-      poRef: "Purchase Order (BT-13)",
+      invoiceNo: "Invoice Number",
+      typeCode: "Document Type",
+      issueDate: "Issue Date",
+      dueDate: "Due Date",
+      seller: "Seller / Supplier",
+      sellerVat: "Seller VAT ID",
+      buyer: "Buyer / Customer",
+      buyerRef: "Customer Reference / Leitweg-ID",
+      poRef: "Purchase Order",
       netTotal: "Net Total",
       taxTotal: "VAT Total",
       grossTotal: "Gross Total",
-      iban: "Payment IBAN (BT-84)",
-      attachments: "Embedded Attachments (BG-24)"
+      iban: "Seller IBAN (Receiving Account)",
+      attachments: "Embedded Attachments"
     },
     qfLabels: {
-      buyerRef: "Buyer Reference / Leitweg-ID (BT-10)",
-      buyerRefHint: "For German public sector use Leitweg-ID (e.g. 04011000-12345-03); for B2B use PO or customer ref.",
-      sellerContactName: "Seller Contact — Name (BT-41)",
-      sellerContactPhone: "Seller Contact — Phone (BT-42)",
-      sellerContactEmail: "Seller Contact — Email (BT-43)",
-      sellerCity: "Seller City (BT-37)",
-      sellerPostcode: "Seller Postal Code (BT-38)",
-      buyerCity: "Buyer City (BT-52)",
-      buyerPostcode: "Buyer Postal Code (BT-53)",
-      sellerEndpoint: "Seller Electronic Address (BT-34)",
-      sellerEndpointHint: "Usually billing email (scheme EM) or Peppol ID.",
-      buyerEndpoint: "Buyer Electronic Address (BT-49)",
-      buyerEndpointHint: "Usually buyer AP email (scheme EM) or Leitweg-ID (scheme 0204).",
-      iban: "Payment IBAN for SEPA Credit Transfer (BT-84)",
-      ibanHint: "Adds payment means code 58 (SEPA) if missing and checks IBAN digits.",
-      sellerVat: "Seller VAT ID (BT-31)",
+      buyerRef: "Customer Reference / Leitweg-ID",
+      buyerRefHint: "For German government buyers use their Leitweg-ID (e.g. 04011000-12345-03); for B2B use PO or customer number.",
+      sellerContactName: "Seller (Supplier) Contact — Name",
+      sellerContactPhone: "Seller (Supplier) Contact — Phone",
+      sellerContactEmail: "Seller (Supplier) Contact — Email",
+      sellerCity: "Seller (Supplier) City",
+      sellerPostcode: "Seller (Supplier) Postal Code",
+      buyerCity: "Buyer (Customer) City",
+      buyerPostcode: "Buyer (Customer) Postal Code",
+      sellerEndpoint: "Seller (Supplier) E-Invoice Address",
+      sellerEndpointHint: "Usually the supplier's billing email (scheme EM) or Peppol ID.",
+      buyerEndpoint: "Buyer (Customer) E-Invoice Address",
+      buyerEndpointHint: "Usually the customer's accounts-payable email (scheme EM) or Leitweg-ID (scheme 0204).",
+      iban: "Seller / Merchant IBAN (Receiving Bank Account)",
+      ibanHint: "The supplier's bank account receiving payment (SEPA transfer) — not the customer's IBAN.",
+      sellerVat: "Seller (Supplier) VAT ID",
       sellerVatHint: "Include country prefix, e.g. DE123456789.",
-      businessProcess: "Business Process Identifier (BT-23)",
-      businessProcessHint: "Standard XRechnung 3.0 / Peppol value.",
-      specId: "XRechnung Specification Identifier (BT-24)",
-      specIdHint: "Official XRechnung 3.0 specification URI."
+      businessProcess: "XRechnung Business Process ID",
+      businessProcessHint: "Standard XRechnung 3.0 / Peppol value (usually keep the prefilled default).",
+      specId: "XRechnung 3.0 Version Identifier",
+      specIdHint: "Official XRechnung 3.0 identifier (usually keep the prefilled default)."
     }
   }
 };
 
-// Official XRechnung 3.0.2 BR-DE & PEPPOL rule translations (verified against KoSIT spec)
+// Plain-language EN & DE catalog for XRechnung 3.0.2 (BR-DE), Peppol, and EN 16931 rules
+// Every key is UPPERCASE and clearly specifies Seller (Supplier) vs. Buyer (Customer)
 const RULE_MESSAGES = {
+  // ---- German XRechnung Rules (BR-DE-1 to BR-DE-31) ----
   "BR-DE-1": {
-    en: "Missing payment instructions (BG-16): At least a payment means type code (e.g. 58 for SEPA credit transfer) is required.",
-    de: "Fehlende Zahlungsanweisungen (BG-16): Mindestens eine Zahlungsart (z. B. Code 58 für SEPA-Überweisung) ist Pflicht."
+    en: { title: "Payment instructions are missing.", fix: "Specify how the customer should pay (for example, SEPA bank transfer with the seller's IBAN)." },
+    de: { title: "Es fehlen Angaben dazu, wie die Rechnung bezahlt werden soll.", fix: "Hinterlegen Sie mindestens eine Zahlungsart (z. B. SEPA-Überweisung mit der IBAN des Lieferanten)." }
   },
   "BR-DE-2": {
-    en: "Missing Seller Contact group (BG-6): Contact name (BT-41), phone number (BT-42), and email (BT-43) are required.",
-    de: "Fehlender Verkäuferkontakt (BG-6): Name (BT-41), Telefonnummer (BT-42) und E-Mail-Adresse (BT-43) sind erforderlich."
+    en: { title: "Seller (supplier) contact details are missing.", fix: "Add a contact person or department, phone number, and email address for the seller." },
+    de: { title: "Kontaktdaten des Lieferanten (Rechnungsstellers) fehlen.", fix: "Ergänzen Sie Ansprechpartner oder Abteilung, Telefonnummer und E-Mail-Adresse des Lieferanten." }
   },
   "BR-DE-3": {
-    en: "Missing seller city (BT-37): The seller's postal address must include a city.",
-    de: "Fehlender Ort des Lieferanten (BT-37): Die Anschrift des Verkäufers muss einen Ort enthalten."
+    en: { title: "The seller's (supplier's) city is missing.", fix: "Enter the city in the seller's postal address." },
+    de: { title: "In der Anschrift des Lieferanten fehlt der Ort / die Stadt.", fix: "Tragen Sie die Stadt in den Adressdaten des Rechnungsstellers ein." }
   },
   "BR-DE-4": {
-    en: "Missing seller postal code (BT-38): The seller's postal address must include a postcode.",
-    de: "Fehlende Postleitzahl des Lieferanten (BT-38): Die Anschrift des Verkäufers muss eine PLZ enthalten."
+    en: { title: "The seller's (supplier's) postal code (ZIP) is missing.", fix: "Enter the postal code in the seller's postal address." },
+    de: { title: "In der Anschrift des Lieferanten fehlt die Postleitzahl.", fix: "Tragen Sie die PLZ in den Adressdaten des Rechnungsstellers ein." }
   },
   "BR-DE-5": {
-    en: "Missing seller contact name (BT-41): Specify a contact person or department for the seller.",
-    de: "Fehlender Name des Verkäuferkontakts (BT-41): Ansprechpartner oder Abteilung angeben."
+    en: { title: "The seller's contact name (or department) is missing.", fix: "Add a contact person or department name for the supplier (e.g., 'Billing Department')." },
+    de: { title: "Der Name des Ansprechpartners beim Lieferanten fehlt.", fix: "Geben Sie eine Kontaktperson oder Abteilung beim Lieferanten an (z. B. „Buchhaltung“)." }
   },
   "BR-DE-6": {
-    en: "Missing seller contact telephone number (BT-42): Specify a phone number for the seller contact.",
-    de: "Fehlende Telefonnummer des Verkäuferkontakts (BT-42)."
+    en: { title: "The seller's contact phone number is missing.", fix: "Add a telephone number for the supplier's billing contact." },
+    de: { title: "Die Telefonnummer des Ansprechpartners beim Lieferanten fehlt.", fix: "Ergänzen Sie eine Telefonnummer für Rückfragen beim Lieferanten." }
   },
   "BR-DE-7": {
-    en: "Missing seller contact email address (BT-43): Specify an email address for the seller contact.",
-    de: "Fehlende E-Mail-Adresse des Verkäuferkontakts (BT-43)."
+    en: { title: "The seller's contact email address is missing.", fix: "Add an email address for the supplier's billing contact." },
+    de: { title: "Die E-Mail-Adresse des Ansprechpartners beim Lieferanten fehlt.", fix: "Ergänzen Sie eine Kontakt-E-Mail-Adresse des Lieferanten." }
   },
   "BR-DE-8": {
-    en: "Missing buyer city (BT-52): The buyer's postal address must include a city.",
-    de: "Fehlender Ort des Empfängers (BT-52)."
+    en: { title: "The buyer's (customer's) city is missing.", fix: "Enter the city in the customer's billing address." },
+    de: { title: "In der Anschrift des Kunden (Empfängers) fehlt der Ort / die Stadt.", fix: "Tragen Sie die Stadt in der Rechnungsadresse des Kunden ein." }
   },
   "BR-DE-9": {
-    en: "Missing buyer postal code (BT-53): The buyer's postal address must include a postcode.",
-    de: "Fehlende Postleitzahl des Empfängers (BT-53)."
+    en: { title: "The buyer's (customer's) postal code (ZIP) is missing.", fix: "Enter the postal code in the customer's billing address." },
+    de: { title: "In der Anschrift des Kunden (Empfängers) fehlt die Postleitzahl.", fix: "Tragen Sie die PLZ in der Rechnungsadresse des Kunden ein." }
   },
   "BR-DE-10": {
-    en: "Missing deliver-to city (BT-77): Required when a separate delivery address (BG-15) is provided.",
-    de: "Fehlender Ort der Lieferanschrift (BT-77), da eine Lieferadresse (BG-15) angegeben ist."
+    en: { title: "The city is missing from the separate delivery address.", fix: "Enter the city for the ship-to / delivery location." },
+    de: { title: "In der abweichenden Lieferadresse fehlt der Ort / die Stadt.", fix: "Ergänzen Sie den Ort in den Angaben zur Lieferanschrift." }
   },
   "BR-DE-11": {
-    en: "Missing deliver-to postal code (BT-78): Required when a separate delivery address (BG-15) is provided.",
-    de: "Fehlende PLZ der Lieferanschrift (BT-78), da eine Lieferadresse (BG-15) angegeben ist."
+    en: { title: "The postal code (ZIP) is missing from the separate delivery address.", fix: "Enter the postal code for the ship-to / delivery location." },
+    de: { title: "In der abweichenden Lieferadresse fehlt die Postleitzahl.", fix: "Ergänzen Sie die PLZ in den Angaben zur Lieferanschrift." }
+  },
+  "BR-DE-12": {
+    en: { title: "The tax representative's city is missing.", fix: "Enter the city in the seller's tax representative address." },
+    de: { title: "In der Anschrift des Steuervertreters fehlt der Ort.", fix: "Tragen Sie den Ort für den angegebenen Steuervertreter ein." }
+  },
+  "BR-DE-13": {
+    en: { title: "The tax representative's postal code (ZIP) is missing.", fix: "Enter the postal code in the seller's tax representative address." },
+    de: { title: "In der Anschrift des Steuervertreters fehlt die Postleitzahl.", fix: "Tragen Sie die PLZ für den angegebenen Steuervertreter ein." }
   },
   "BR-DE-14": {
-    en: "Missing VAT category rate (BT-119) in VAT breakdown (BG-23).",
-    de: "Fehlender Umsatzsteuersatz (BT-119) in der Steueraufschlüsselung (BG-23)."
+    en: { title: "A VAT tax rate (%) is missing in the tax summary.", fix: "Make sure every row in the invoice tax breakdown specifies a VAT percentage (e.g. 19, 7, or 0)." },
+    de: { title: "In der Umsatzsteuer-Übersicht fehlt der Steuersatz (%).", fix: "Geben Sie für jede Steuerzeile einen Prozentsatz an (z. B. 19, 7 oder 0)." }
   },
   "BR-DE-15": {
-    en: "Missing Buyer Reference / Leitweg-ID (BT-10): Required for all XRechnung invoices.",
-    de: "Fehlende Käuferreferenz / Leitweg-ID (BT-10): Pflichtfeld in jeder XRechnung."
+    en: { title: "The Customer Reference / Leitweg-ID is missing.", fix: "Every German XRechnung requires this field: enter the customer's Leitweg-ID for public authorities, or a PO / customer / department reference for B2B invoices." },
+    de: { title: "Die Käuferreferenz / Leitweg-ID fehlt.", fix: "Pflichtfeld in jeder XRechnung: Bei Behörden die Leitweg-ID eintragen; bei Geschäftskunden z. B. Bestell-, Auftrags- oder Kundennummer." }
   },
   "BR-DE-16": {
-    en: "Missing seller VAT ID (BT-31) or tax number (BT-32): Required for VAT categories S, Z, E, AE, K, G, L, or M.",
-    de: "Fehlende USt-IdNr. (BT-31) oder Steuernummer (BT-32) des Lieferanten."
+    en: { title: "The seller's (supplier's) VAT ID or tax number is missing.", fix: "Enter the supplier's VAT ID (e.g., DE123456789) or German tax number (Steuernummer)." },
+    de: { title: "Die USt-IdNr. oder Steuernummer des Lieferanten fehlt.", fix: "Hinterlegen Sie die Umsatzsteuer-ID (z. B. DE123456789) oder Steuernummer des Rechnungsstellers." }
   },
   "BR-DE-17": {
-    en: "Unusual invoice type code (BT-3): XRechnung recommends standard codes such as 380 (Invoice), 381 (Credit Note), 384 (Corrected), or 389 (Self-billed).",
-    de: "Unübliche Dokumentart (BT-3): XRechnung empfiehlt Codes wie 380, 381, 384 oder 389."
+    en: { title: "The invoice document type code is unusual for XRechnung.", fix: "Use a standard type code such as 380 (Regular Invoice), 381 (Credit Note), 384 (Corrected Invoice), or 389 (Self-Billed Invoice)." },
+    de: { title: "Der verwendete Dokumenttyp ist für XRechnung unüblich.", fix: "Nutzen Sie Standard-Codes wie 380 (Rechnung), 381 (Gutschrift), 384 (Rechnungskorrektur) oder 389 (Eigenrechnung)." }
   },
   "BR-DE-18": {
-    en: "Invalid Skonto (early payment discount) syntax in Payment Terms (BT-20): Must follow #SKONTO#TAGE=...#PROZENT=...# format.",
-    de: "Ungültiges Skonto-Format in den Zahlungsbedingungen (BT-20): Erwartet wird #SKONTO#TAGE=...#PROZENT=...#."
+    en: { title: "Early-payment discount (Skonto) text is not formatted for XRechnung.", fix: "Format Skonto terms strictly as #SKONTO#TAGE=14#PROZENT=2.00# (each discount on its own line)." },
+    de: { title: "Die Skonto-Angabe in den Zahlungsbedingungen hat das falsche Format.", fix: "Verwenden Sie das feste XRechnung-Format #SKONTO#TAGE=14#PROZENT=2.00# (je Skonto-Stufe eine eigene Zeile)." }
   },
   "BR-DE-19": {
-    en: "Invalid or missing IBAN (BT-84): When SEPA credit transfer (Code 58) is selected (BT-81), a valid IBAN is required.",
-    de: "Ungültige oder fehlende IBAN (BT-84): Bei SEPA-Überweisung (Code 58, BT-81) ist eine gültige IBAN erforderlich."
+    en: { title: "The Seller's (Supplier's) IBAN is missing or invalid for SEPA bank transfer.", fix: "Check the supplier's receiving bank account IBAN for typos (this is the merchant's account receiving payment, not the customer's IBAN)." },
+    de: { title: "Die IBAN des Lieferanten (Empfängerkonto) fehlt oder ist ungültig.", fix: "Prüfen Sie die Bankverbindung des Rechnungsstellers für die SEPA-Überweisung auf Zahlendreher — gemeint ist das Konto des Lieferanten, nicht das Kundenkonto." }
   },
   "BR-DE-20": {
-    en: "Invalid debited IBAN (BT-91): When SEPA direct debit (Code 59) is selected (BT-81), a valid IBAN is required.",
-    de: "Ungültige Lastschrift-IBAN (BT-91) bei Zahlungsart SEPA-Lastschrift (Code 59)."
+    en: { title: "The Buyer's (Customer's) IBAN is invalid for SEPA direct debit.", fix: "Check the customer's bank account IBAN being debited for typos." },
+    de: { title: "Die IBAN des Kunden (Zahlungspflichtigen) für SEPA-Lastschrift ist ungültig.", fix: "Prüfen Sie das zu belastende Kundenkonto auf Zahlendreher." }
   },
   "BR-DE-21": {
-    en: "Specification identifier (BT-24) should match the official XRechnung 3.0 identifier.",
-    de: "Spezifikationskennung (BT-24) entspricht nicht der offiziellen XRechnung-3.0-Kennung."
+    en: { title: "The invoice version tag does not match XRechnung 3.0.", fix: "Update the specification identifier to the official XRechnung 3.0 value (you can apply it in one click in Quick Fix above)." },
+    de: { title: "Die Versionskennung entspricht nicht dem Standard XRechnung 3.0.", fix: "Übernehmen Sie die offizielle XRechnung-3.0-Kennung (direkt oben über die Schnellkorrektur möglich)." }
   },
   "BR-DE-22": {
-    en: "Duplicate attachment filename (BG-24): Embedded attachments must have unique filenames.",
-    de: "Doppelter Dateiname bei eingebetteten Anhängen (BG-24)."
+    en: { title: "Two embedded attachments have the exact same filename.", fix: "Rename the attached files so every attachment has a unique filename." },
+    de: { title: "Mehrere eingebettete Anhänge haben denselben Dateinamen.", fix: "Vergeben Sie für jeden angehängten Beleg einen eindeutigen Dateinamen." }
   },
-  "BR-DE-23-a": {
-    en: "Credit transfer selected (Code 30/58) without bank account details (BG-17 / IBAN BT-84).",
-    de: "Überweisung (Code 30/58) gewählt, aber Bankverbindung (BG-17 / IBAN BT-84) fehlt."
+  "BR-DE-23": {
+    en: { title: "Bank transfer is selected, but the seller's bank account (IBAN) is missing.", fix: "Add the supplier's receiving IBAN, or change the payment method if bank transfer is not used." },
+    de: { title: "Überweisung wurde gewählt, aber die Bankverbindung des Lieferanten fehlt.", fix: "Ergänzen Sie die Empfänger-IBAN des Lieferanten oder wählen Sie eine andere Zahlungsart." }
   },
-  "BR-DE-23-b": {
-    en: "Credit transfer (Code 30/58) must not be combined with payment card or direct debit details.",
-    de: "Bei Überweisung (Code 30/58) dürfen keine Karten- oder Lastschriftdaten angegeben werden."
+  "BR-DE-23-A": {
+    en: { title: "Bank transfer is selected, but the seller's bank account (IBAN) is missing.", fix: "Add the supplier's receiving IBAN so the customer knows which account to pay." },
+    de: { title: "Überweisung wurde gewählt, aber die Empfänger-IBAN des Lieferanten fehlt.", fix: "Tragen Sie das Bankkonto (IBAN) des Lieferanten ein." }
+  },
+  "BR-DE-23-B": {
+    en: { title: "Bank transfer details are mixed with card or direct-debit details.", fix: "Keep only bank-transfer details (seller IBAN) and remove card or direct-debit fields." },
+    de: { title: "Überweisungsdaten sind mit Karten- oder Lastschriftangaben vermischt.", fix: "Entfernen Sie die widersprüchlichen Karten- bzw. Lastschriftdaten." }
+  },
+  "BR-DE-24": {
+    en: { title: "Card payment is selected, but payment card details are missing or conflicting.", fix: "Provide the masked card number (last 4 digits) and remove bank-transfer or direct-debit details." },
+    de: { title: "Kartenzahlung wurde gewählt, aber Kartenangaben fehlen oder widersprechen sich.", fix: "Ergänzen Sie die gekürzten Kartendaten und entfernen Sie Überweisungs-/Lastschriftdaten." }
+  },
+  "BR-DE-24-A": {
+    en: { title: "Card payment is selected, but payment card details are missing.", fix: "Add the masked card information or switch to bank transfer if payment is by IBAN." },
+    de: { title: "Kartenzahlung wurde gewählt, aber die Angaben zur Zahlungskarte fehlen.", fix: "Ergänzen Sie die Kartendaten oder stellen Sie die Zahlungsart auf Überweisung um." }
+  },
+  "BR-DE-24-B": {
+    en: { title: "Card payment is mixed with bank-transfer or direct-debit details.", fix: "Remove the seller IBAN / direct-debit fields when payment is by card." },
+    de: { title: "Kartenzahlung ist mit Überweisungs- oder Lastschriftdaten vermischt.", fix: "Entfernen Sie die Bank- oder Lastschriftangaben bei Kartenzahlung." }
+  },
+  "BR-DE-25": {
+    en: { title: "Direct debit (Lastschrift) is selected, but direct-debit details are incomplete.", fix: "Provide the SEPA mandate reference, seller creditor ID, and customer's debited IBAN." },
+    de: { title: "SEPA-Lastschrift wurde gewählt, aber die Lastschriftangaben sind unvollständig.", fix: "Ergänzen Sie Mandatsreferenz, Gläubiger-ID des Lieferanten und die Kunden-IBAN." }
+  },
+  "BR-DE-25-A": {
+    en: { title: "Direct debit is selected, but direct-debit details are missing.", fix: "Add the SEPA mandate reference, seller creditor ID, and customer's debited IBAN." },
+    de: { title: "Lastschrift wurde gewählt, aber die Lastschriftdaten fehlen.", fix: "Ergänzen Sie Mandatsreferenz, Gläubiger-ID und Kunden-IBAN." }
+  },
+  "BR-DE-25-B": {
+    en: { title: "Direct debit is mixed with bank-transfer or card details.", fix: "Keep only the direct-debit details and remove credit-transfer or card fields." },
+    de: { title: "Lastschrift ist mit Überweisungs- oder Kartendaten vermischt.", fix: "Entfernen Sie Überweisungs- und Kartenangaben bei Zahlung per Lastschrift." }
   },
   "BR-DE-26": {
-    en: "Correction invoice / credit note should reference the preceding invoice (BG-3).",
-    de: "Korrekturrechnung / Gutschrift sollte auf die ursprüngliche Rechnung verweisen (BG-3)."
+    en: { title: "This credit note or corrected invoice does not reference the original invoice.", fix: "Add the invoice number of the previous invoice being credited or corrected." },
+    de: { title: "Bei dieser Gutschrift oder Rechnungskorrektur fehlt der Verweis auf die Originalrechnung.", fix: "Tragen Sie die Rechnungsnummer der ursprünglichen Rechnung ein." }
   },
   "BR-DE-27": {
-    en: "Seller contact phone number (BT-42) should contain at least 3 digits.",
-    de: "Telefonnummer des Verkäuferkontakts (BT-42) sollte mindestens 3 Ziffern enthalten."
+    en: { title: "The seller's contact phone number looks too short or invalid.", fix: "Enter a real phone number for the supplier with at least 3 digits (e.g., +49 911 123456)." },
+    de: { title: "Die Telefonnummer des Lieferanten-Kontakts wirkt unvollständig.", fix: "Geben Sie eine gültige Telefonnummer mit mindestens 3 Ziffern an (z. B. +49 911 123456)." }
   },
   "BR-DE-28": {
-    en: "Seller contact email address (BT-43) should contain one '@' with at least 2 characters on each side.",
-    de: "E-Mail-Adresse des Verkäuferkontakts (BT-43) sollte gültig sein (ein '@' mit je mind. 2 Zeichen links und rechts)."
+    en: { title: "The seller's contact email address looks invalid.", fix: "Enter a valid email address with '@' for the supplier (e.g., billing@company.de)." },
+    de: { title: "Die E-Mail-Adresse des Lieferanten-Kontakts ist formal ungültig.", fix: "Prüfen Sie die Schreibweise der E-Mail-Adresse (z. B. buchhaltung@firma.de)." }
   },
+  "BR-DE-30": {
+    en: { title: "Direct debit is missing the seller's SEPA Creditor ID (Gläubiger-ID).", fix: "Enter the supplier's bank-assigned SEPA Creditor Identifier for direct debit." },
+    de: { title: "Bei SEPA-Lastschrift fehlt die Gläubiger-Identifikationsnummer des Lieferanten.", fix: "Hinterlegen Sie die Gläubiger-ID des Rechnungsstellers." }
+  },
+  "BR-DE-31": {
+    en: { title: "Direct debit is missing the buyer's (customer's) IBAN to be debited.", fix: "Enter the customer's bank account IBAN that will be charged via direct debit." },
+    de: { title: "Bei SEPA-Lastschrift fehlt die zu belastende IBAN des Kunden.", fix: "Tragen Sie die Kunden-IBAN ein, von der abgebucht werden soll." }
+  },
+  "BR-DE-TMP-32": {
+    en: { title: "No delivery date or service period is specified.", fix: "German tax law (§ 14 UStG) usually requires a delivery/service date or billing period — add it if applicable." },
+    de: { title: "Es ist kein Liefer- oder Leistungsdatum (bzw. Leistungszeitraum) angegeben.", fix: "Nach § 14 UStG ist diese Angabe in der Regel erforderlich — ergänzen Sie das Leistungsdatum." }
+  },
+
+  // ---- Peppol Rules Active in XRechnung 3.0 ----
   "PEPPOL-EN16931-R001": {
-    en: "Missing Business Process Type (BT-23): Required since XRechnung 3.0 (standard: urn:fdc:peppol.eu:2017:poacc:billing:01:1.0).",
-    de: "Fehlende Geschäftsprozess-Kennung (BT-23): Seit XRechnung 3.0 Pflicht (Standard: urn:fdc:peppol.eu:2017:poacc:billing:01:1.0)."
+    en: { title: "The XRechnung 3.0 business process identifier is missing.", fix: "Add the standard Peppol/XRechnung billing process ID (you can apply it in one click in Quick Fix above)." },
+    de: { title: "Die Geschäftsprozess-Kennung fehlt (seit XRechnung 3.0 Pflicht).", fix: "Übernehmen Sie den Standardwert direkt oben über die Schnellkorrektur." }
   },
   "PEPPOL-EN16931-R008": {
-    en: "Document contains empty XML elements: Remove empty tags with no text value.",
-    de: "Das Dokument enthält leere XML-Elemente ohne Inhalt — diese sind seit XRechnung 3.0 unzulässig."
+    en: { title: "The invoice file contains blank/empty data fields.", fix: "Remove empty fields with no value (check the auto-cleanup box in Quick Fix above to fix this automatically)." },
+    de: { title: "Die Datei enthält leere Datenfelder ohne Inhalt.", fix: "Leere Felder sind seit XRechnung 3.0 verboten — nutzen Sie oben die automatische Bereinigung in der Schnellkorrektur." }
   },
   "PEPPOL-EN16931-R010": {
-    en: "Missing Buyer Electronic Address (BT-49): Provide buyer email (scheme EM) or Leitweg-ID / Peppol ID.",
-    de: "Fehlende elektronische Adresse des Empfängers (BT-49): Z. B. E-Mail (Schema EM) oder Leitweg-ID (Schema 0204)."
+    en: { title: "The buyer's (customer's) electronic invoice address is missing.", fix: "Add the customer's billing email address or Leitweg-ID / Peppol ID." },
+    de: { title: "Die elektronische Rechnungsadresse des Kunden fehlt.", fix: "Geben Sie die Rechnungseingangs-E-Mail des Kunden oder dessen Leitweg-ID / Peppol-ID an." }
   },
   "PEPPOL-EN16931-R020": {
-    en: "Missing Seller Electronic Address (BT-34): Provide seller email (scheme EM) or Peppol ID.",
-    de: "Fehlende elektronische Adresse des Lieferanten (BT-34): Z. B. E-Mail (Schema EM) oder Peppol-ID."
+    en: { title: "The seller's (supplier's) electronic invoice address is missing.", fix: "Add the supplier's billing email address or Peppol ID." },
+    de: { title: "Die elektronische Rechnungsadresse des Lieferanten fehlt.", fix: "Geben Sie die Rechnungs-E-Mail des Lieferanten oder dessen Peppol-ID an." }
+  },
+  "PEPPOL-EN16931-R061": {
+    en: { title: "Direct debit is missing the SEPA Mandate Reference.", fix: "Enter the signed SEPA direct-debit mandate reference agreed with the customer." },
+    de: { title: "Bei SEPA-Lastschrift fehlt die Mandatsreferenz.", fix: "Tragen Sie die mit dem Kunden vereinbarte SEPA-Mandatsreferenz ein." }
+  },
+
+  // ---- Core EN 16931 Mandatory Fields (BR-01 to BR-16) ----
+  "BR-01": {
+    en: { title: "The e-invoice format/standard identifier is missing.", fix: "Specify which e-invoice profile the file uses (e.g., XRechnung 3.0 or EN 16931)." },
+    de: { title: "Die Format- bzw. Spezifikationskennung der E-Rechnung fehlt.", fix: "Legen Sie das verwendete Profil (z. B. XRechnung 3.0 oder EN 16931) fest." }
+  },
+  "BR-02": {
+    en: { title: "The invoice number is missing.", fix: "Every invoice must have a unique invoice number." },
+    de: { title: "Die Rechnungsnummer fehlt.", fix: "Jede Rechnung benötigt eine eindeutige Rechnungsnummer." }
+  },
+  "BR-03": {
+    en: { title: "The invoice issue date is missing.", fix: "Add the date when the invoice was issued." },
+    de: { title: "Das Rechnungsdatum fehlt.", fix: "Tragen Sie das Ausstellungsdatum der Rechnung ein." }
+  },
+  "BR-04": {
+    en: { title: "The document type (Invoice vs. Credit Note) is missing.", fix: "Set the document type code (e.g., 380 for a standard invoice or 381 for a credit note)." },
+    de: { title: "Die Dokumentart (Rechnung / Gutschrift) fehlt.", fix: "Setzen Sie den Dokumenttyp (z. B. 380 für Rechnung oder 381 für Gutschrift)." }
+  },
+  "BR-05": {
+    en: { title: "The invoice currency is missing.", fix: "Specify the 3-letter currency code (e.g., EUR)." },
+    de: { title: "Die Rechnungswährung fehlt.", fix: "Geben Sie den 3-stelligen Währungscode an (z. B. EUR)." }
+  },
+  "BR-06": {
+    en: { title: "The seller's (supplier's) company or personal name is missing.", fix: "Enter the legal name of the supplier issuing the invoice." },
+    de: { title: "Der Name des Lieferanten (Rechnungsstellers) fehlt.", fix: "Tragen Sie den Firmen- oder vollständigen Namen des Rechnungsstellers ein." }
+  },
+  "BR-07": {
+    en: { title: "The buyer's (customer's) name is missing.", fix: "Enter the name of the customer receiving the invoice." },
+    de: { title: "Der Name des Kunden (Rechnungsempfängers) fehlt.", fix: "Tragen Sie den Firmen- oder Kundennamen des Empfängers ein." }
+  },
+  "BR-08": {
+    en: { title: "The seller's (supplier's) postal address is missing.", fix: "Add the supplier's complete business address." },
+    de: { title: "Die Postanschrift des Lieferanten fehlt.", fix: "Ergänzen Sie die vollständige Geschäftsadresse des Rechnungsstellers." }
+  },
+  "BR-09": {
+    en: { title: "The seller's (supplier's) country code is missing.", fix: "Add the 2-letter country code to the supplier's address (e.g., DE)." },
+    de: { title: "In der Anschrift des Lieferanten fehlt der Ländercode.", fix: "Ergänzen Sie das 2-stellige Länderkürzel des Lieferanten (z. B. DE)." }
+  },
+  "BR-10": {
+    en: { title: "The buyer's (customer's) postal address is missing.", fix: "Add the customer's billing address." },
+    de: { title: "Die Postanschrift des Kunden fehlt.", fix: "Ergänzen Sie die Rechnungsadresse des Kunden." }
+  },
+  "BR-11": {
+    en: { title: "The buyer's (customer's) country code is missing.", fix: "Add the 2-letter country code to the customer's address (e.g., DE)." },
+    de: { title: "In der Anschrift des Kunden fehlt der Ländercode.", fix: "Ergänzen Sie das 2-stellige Länderkürzel des Kunden (z. B. DE)." }
+  },
+  "BR-12": {
+    en: { title: "The sum of all line item net amounts is missing from the totals.", fix: "Include the subtotal of all invoice lines before document discounts/charges." },
+    de: { title: "In den Gesamtsummen fehlt die Summe der Positions-Nettobeträge.", fix: "Übermitteln Sie die Zwischensumme aller Rechnungspositionen." }
+  },
+  "BR-13": {
+    en: { title: "The total net amount (excluding VAT) is missing.", fix: "Include the invoice total before VAT." },
+    de: { title: "Der Netto-Gesamtbetrag (ohne Umsatzsteuer) fehlt.", fix: "Ergänzen Sie die gesamte Netto-Rechnungssumme." }
+  },
+  "BR-14": {
+    en: { title: "The total gross amount (including VAT) is missing.", fix: "Include the invoice grand total with VAT." },
+    de: { title: "Der Brutto-Gesamtbetrag (inkl. Umsatzsteuer) fehlt.", fix: "Ergänzen Sie die gesamte Brutto-Rechnungssumme." }
+  },
+  "BR-15": {
+    en: { title: "The final amount due for payment is missing.", fix: "Include the payable amount (gross total minus any prepaid amount)." },
+    de: { title: "Der fällige Zahlbetrag fehlt.", fix: "Ergänzen Sie den noch zu zahlenden Restbetrag." }
+  },
+  "BR-16": {
+    en: { title: "The invoice has no line items.", fix: "Add at least one billed product or service line item." },
+    de: { title: "Die Rechnung enthält keine Rechnungspositionen.", fix: "Fügen Sie mindestens eine abgerechnete Leistung oder Ware als Position hinzu." }
+  },
+
+  // ---- Core EN 16931 Calculation & VAT Rules ----
+  "BR-CO-10": {
+    en: { title: "Line item amounts do not add up to the invoice line subtotal.", fix: "Check the net amounts of each line item — there is likely a rounding difference or a missing line." },
+    de: { title: "Die Summe der einzelnen Rechnungspositionen passt nicht zur Zwischensumme.", fix: "Prüfen Sie die Nettobeträge der Positionen auf Rundungsfehler oder fehlende Posten." }
+  },
+  "BR-CO-11": {
+    en: { title: "Document-level discounts do not add up to the total discount amount.", fix: "Check the individual invoice discounts and their sum in your billing software." },
+    de: { title: "Die Summe der Rabatte/Nachlässe auf Rechnungsebene stimmt nicht.", fix: "Prüfen Sie die einzelnen Abzüge und deren Gesamtsumme." }
+  },
+  "BR-CO-12": {
+    en: { title: "Document-level surcharges do not add up to the total surcharge amount.", fix: "Check the individual invoice charges (e.g. shipping) and their sum." },
+    de: { title: "Die Summe der Zuschläge auf Rechnungsebene stimmt nicht.", fix: "Prüfen Sie die einzelnen Zuschläge (z. B. Versandkosten) und deren Summe." }
+  },
+  "BR-CO-13": {
+    en: { title: "The total net amount does not match (Line Subtotal − Discounts + Charges).", fix: "Recalculate the net invoice total in your billing software." },
+    de: { title: "Der Netto-Gesamtbetrag stimmt rechnerisch nicht (Positionen − Rabatte + Zuschläge).", fix: "Prüfen Sie die Berechnung des Netto-Gesamtbetrags in Ihrer Rechnungssoftware." }
+  },
+  "BR-CO-14": {
+    en: { title: "Total VAT does not match the sum of the VAT breakdown rows.", fix: "Check the VAT amounts per tax rate — this is often caused by rounding per line instead of per tax rate." },
+    de: { title: "Die gesamte Umsatzsteuer passt nicht zur Summe der einzelnen Steuerzeilen.", fix: "Oft entsteht das durch Rundung pro Position statt pro Steuersatz — prüfen Sie die Steuerberechnung." }
+  },
+  "BR-CO-15": {
+    en: { title: "Total gross amount does not equal (Net Total + Total VAT).", fix: "Check for a 1-cent rounding mismatch between net total, VAT total, and gross total." },
+    de: { title: "Der Brutto-Gesamtbetrag ergibt nicht exakt Netto + Umsatzsteuer.", fix: "Prüfen Sie auf Cent-Rundungsdifferenzen zwischen Netto, Steuer und Brutto." }
+  },
+  "BR-CO-16": {
+    en: { title: "The amount due for payment does not match (Gross Total − Paid Amount + Rounding).", fix: "Check the final payable balance against the gross total and any prepayments." },
+    de: { title: "Der fällige Zahlbetrag stimmt nicht mit Brutto minus Vorauszahlungen überein.", fix: "Prüfen Sie den Zahlbetrag und eventuelle Anzahlungen." }
+  },
+  "BR-CO-17": {
+    en: { title: "A VAT tax amount does not match (Taxable Base × VAT Rate %).", fix: "In EN 16931, VAT must be calculated from the total net base per tax rate, not rounded line by line." },
+    de: { title: "Ein Umsatzsteuerbetrag stimmt nicht mit (Bemessungsgrundlage × Steuersatz) überein.", fix: "Die Steuer muss je Steuersatz aus der Netto-Gesamtbasis berechnet werden (nicht pro Position gerundet)." }
+  },
+  "BR-CO-25": {
+    en: { title: "Neither a payment due date nor payment terms text is provided.", fix: "When the amount due is greater than 0, add either a due date or payment terms (e.g., 'Payable within 14 days')." },
+    de: { title: "Es fehlen sowohl ein Fälligkeitsdatum als auch Zahlungsbedingungen.", fix: "Bei positivem Zahlbetrag muss entweder ein Fälligkeitsdatum oder ein Zahlungsziel (z. B. „Zahlbar innerhalb von 14 Tagen“) angegeben sein." }
+  },
+  "BR-CO-26": {
+    en: { title: "The seller's (supplier's) VAT ID, tax number, or registration ID is missing.", fix: "Enter the supplier's VAT ID (USt-IdNr.) or legal identifier." },
+    de: { title: "Es fehlt eine Steuer- oder Unternehmenskennung des Lieferanten.", fix: "Hinterlegen Sie die USt-IdNr. oder eine andere eindeutige Kennung des Lieferanten." }
+  },
+  "BR-S-08": {
+    en: { title: "Standard VAT taxable base does not match the sum of the line items at that tax rate.", fix: "Check that all standard-rated items (e.g. 19% or 7%) and discounts add up cleanly to the taxable base in the VAT summary." },
+    de: { title: "Die Netto-Bemessungsgrundlage für die normale Umsatzsteuer (z. B. 19 % / 7 %) passt nicht zur Summe der Positionen.", fix: "Prüfen Sie die Nettobeträge und Rabatte aller Positionen mit diesem Steuersatz." }
+  },
+  "BR-S-09": {
+    en: { title: "Standard VAT amount is miscalculated for its taxable base and rate.", fix: "Recalculate VAT = Taxable Base × Rate % (rounded to 2 decimal places)." },
+    de: { title: "Der berechnete Umsatzsteuerbetrag passt nicht zu Bemessungsgrundlage und Steuersatz.", fix: "Berechnen Sie den Steuerbetrag neu (Bemessungsgrundlage × Steuersatz, auf 2 Nachkommastellen gerundet)." }
+  },
+  "BR-E-10": {
+    en: { title: "Tax-exempt invoice is missing the legal exemption reason.", fix: "Add a VAT exemption reason text or code (e.g., 'Kleinunternehmer gemäß § 19 UStG' or the applicable tax law paragraph)." },
+    de: { title: "Bei steuerfreier Abrechnung fehlt der Grund für die Steuerbefreiung.", fix: "Geben Sie den Befreiungsgrund an (z. B. „Kleinunternehmer gemäß § 19 UStG“ oder den passenden Paragrafen)." }
+  },
+  "BR-AE-10": {
+    en: { title: "Reverse-charge invoice is missing the required legal note.", fix: "Add a reverse-charge reason such as 'Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG) / Reverse Charge'." },
+    de: { title: "Bei Reverse-Charge-Abrechnung fehlt der gesetzliche Hinweis.", fix: "Ergänzen Sie den Hinweis „Steuerschuldnerschaft des Leistungsempfängers (§ 13b UStG)“." }
+  },
+  "BR-Z-10": {
+    en: { title: "Zero-rated VAT breakdown is inconsistent.", fix: "Verify that all 0% VAT line items match the zero-rated tax summary." },
+    de: { title: "Die Angaben zur 0-%-Umsatzsteuer sind unvollständig oder widersprüchlich.", fix: "Prüfen Sie die Positionen und die Steuerzeile mit 0 % Steuersatz." }
+  },
+  "BR-IC-10": {
+    en: { title: "Intra-EU tax-free delivery is missing the exemption note.", fix: "Add a reason such as 'Innergemeinschaftliche Lieferung (steuerfrei gemäß § 4 Nr. 1b UStG)' and ensure both seller and buyer VAT IDs are present." },
+    de: { title: "Bei innergemeinschaftlicher Lieferung fehlt der Hinweis auf die Steuerbefreiung.", fix: "Ergänzen Sie „Steuerfreie innergemeinschaftliche Lieferung“ und prüfen Sie beide USt-IdNrn." }
   }
 };
 
@@ -656,7 +854,7 @@ async function extractXmlFromZugferdPdf(arrayBuffer) {
   return { filename: chosenKey, xmlText };
 }
 
-// ---------- Friendly Rule Translations & Clean XML Paths ----------
+// ---------- Friendly Rule Translations, Plain Sections & Clean XML Paths ----------
 function cleanXPath(rawLoc) {
   if (!rawLoc) return "";
   const cleaned = rawLoc
@@ -664,20 +862,113 @@ function cleanXPath(rawLoc) {
     .replace(/^ → /, "")
     .replace(/\[\d+\]/g, "")
     .replace(/\/+/g, " → ");
-  return cleaned.length > 140 ? "…" + cleaned.slice(-137) : cleaned;
+  return cleaned.length > 160 ? "…" + cleaned.slice(-157) : cleaned;
 }
 
-function formatFindingMessage(item) {
+function humanizeLocation(rawLoc) {
+  if (!rawLoc) return "";
+  const de = currentLang === "de";
+
+  // Detect specific invoice line number if present (CII or UBL)
+  const lineMatch =
+    rawLoc.match(/IncludedSupplyChainTradeLineItem\[(\d+)\]/i) ||
+    rawLoc.match(/(?:InvoiceLine|CreditNoteLine)\[(\d+)\]/i);
+  if (lineMatch) {
+    return de ? `Rechnungsposition #${lineMatch[1]}` : `Invoice Line #${lineMatch[1]}`;
+  }
+
+  const loc = rawLoc.toLowerCase();
+  if (loc.includes("definedtradecontact") || (loc.includes("accountingsupplierparty") && loc.includes("contact"))) {
+    return de ? "Ansprechpartner des Lieferanten" : "Seller (Supplier) Contact";
+  }
+  if (loc.includes("sellertradeparty") || loc.includes("accountingsupplierparty")) {
+    return de ? "Angaben zum Lieferanten (Verkäufer)" : "Seller (Supplier) Details";
+  }
+  if (loc.includes("buyertradeparty") || loc.includes("accountingcustomerparty")) {
+    return de ? "Angaben zum Kunden (Empfänger)" : "Buyer (Customer) Details";
+  }
+  if (loc.includes("shiptotradeparty") || loc.includes("delivery")) {
+    return de ? "Lieferadresse / Lieferung" : "Delivery Details";
+  }
+  if (loc.includes("paymentmeans") || loc.includes("paymentterms") || loc.includes("financialaccount") || loc.includes("paymentmandate")) {
+    return de ? "Zahlungsangaben & Bankverbindung" : "Payment & Bank Details";
+  }
+  if (loc.includes("applicabletradetax") || loc.includes("taxtotal") || loc.includes("taxsubtotal")) {
+    return de ? "Umsatzsteuer-Aufschlüsselung" : "VAT / Tax Summary";
+  }
+  if (loc.includes("monetarysummation") || loc.includes("legalmonetarytotal")) {
+    return de ? "Rechnungssummen (Netto / Steuer / Brutto)" : "Invoice Totals (Net / VAT / Gross)";
+  }
+  if (loc.includes("additionalreferenceddocument") || loc.includes("additionaldocumentreference") || loc.includes("attachment")) {
+    return de ? "Eingebettete Anhänge / Belege" : "Embedded Attachments";
+  }
+  if (loc.includes("exchangeddocumentcontext") || loc.includes("customizationid") || loc.includes("profileid")) {
+    return de ? "Dokument-Format & Profilkennung" : "Invoice Format / Profile Header";
+  }
+  if (loc.includes("exchangeddocument") || loc.includes("applicableheadertradeagreement")) {
+    return de ? "Rechnungskopf & Grunddaten" : "Invoice Header Details";
+  }
+  if (loc.includes("applicableheadertradesettlement")) {
+    return de ? "Abrechnung & Zahlungsdaten" : "Settlement & Payment Section";
+  }
+  return de ? "Rechnungsdokument (allgemein)" : "General Invoice Document";
+}
+
+function humanizeRawFallback(rawText, ruleId) {
+  let clean = (rawText || "")
+    .replace(/^\[[^\]]+\]\s*[-–—:]?\s*/, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  if (currentLang === "en") {
+    // Make common EN 16931 technical terms crystal clear for non-XML users
+    clean = clean
+      .replace(/["']?Payment account identifier["']?\s*\(BT-84\)/gi, "Seller's IBAN (receiving bank account)")
+      .replace(/["']?Debited account identifier["']?\s*\(BT-91\)/gi, "Customer's IBAN (debited bank account)")
+      .replace(/["']?Buyer reference["']?\s*\(BT-10\)/gi, "Customer Reference / Leitweg-ID")
+      .replace(/["']?Seller electronic address["']?\s*\(BT-34\)/gi, "Seller's electronic address (email or Peppol ID)")
+      .replace(/["']?Buyer electronic address["']?\s*\(BT-49\)/gi, "Customer's electronic address (email or Peppol ID)")
+      .replace(/\bPayee\b/g, "Seller (Payee)")
+      .replace(/\bPayer\b/g, "Customer (Payer)")
+      .replace(/\bSeller\b/g, "Seller (Supplier)")
+      .replace(/\bBuyer\b/g, "Buyer (Customer)")
+      .replace(/\s*\((?:BT|BG)-\d+(?:-\d+)?\)/g, "");
+  } else {
+    clean = clean
+      .replace(/["']?Payment account identifier["']?\s*\(BT-84\)/gi, "IBAN des Lieferanten (Empfängerkonto)")
+      .replace(/["']?Debited account identifier["']?\s*\(BT-91\)/gi, "IBAN des Kunden (Lastschriftkonto)")
+      .replace(/["']?Buyer reference["']?\s*\(BT-10\)/gi, "Käuferreferenz / Leitweg-ID")
+      .replace(/\s*\((?:BT|BG)-\d+(?:-\d+)?\)/g, "");
+  }
+
+  return clean || ruleId;
+}
+
+function formatFinding(item) {
   const ruleId = (item.id || "").toUpperCase();
   const mapped = RULE_MESSAGES[ruleId];
+  const raw = (item.message || "").replace(/^\[[^\]]+\]\s*[-–—:]?\s*/, "").trim();
+  const where = humanizeLocation(item.location);
+  const cleanLoc = cleanXPath(item.location);
+
   if (mapped && mapped[currentLang]) {
-    return mapped[currentLang];
+    return {
+      title: mapped[currentLang].title,
+      fix: mapped[currentLang].fix,
+      where,
+      cleanLoc,
+      raw
+    };
   }
-  const raw = (item.message || "").replace(/^\[[^\]]+\]\s*/, "").trim();
-  if (currentLang === "en" && ruleId.startsWith("BR-DE-")) {
-    return `German XRechnung rule ${ruleId} (official text is German-only): ${raw}`;
-  }
-  return raw;
+
+  const humanized = humanizeRawFallback(item.message, ruleId);
+  return {
+    title: humanized,
+    fix: currentLang === "de" ? t().fallbackFixDe : t().fallbackFixEn,
+    where,
+    cleanLoc,
+    raw
+  };
 }
 
 // ---------- SaxonJS 2.7 Schematron Execution ----------
@@ -1659,15 +1950,28 @@ function renderReport(rep) {
             : item.severity === "warning"
             ? t().sevWarning
             : t().sevInfo;
-        const friendlyMsg = formatFindingMessage(item);
-        const cleanLoc = cleanXPath(item.location);
+        const info = formatFinding(item);
+        const techParts = [];
+        if (info.raw) {
+          techParts.push(`<div class="tech-raw"><strong>${escapeHtml(t().officialRuleLabel)}</strong> ${escapeHtml(info.raw)}</div>`);
+        }
+        if (info.cleanLoc) {
+          techParts.push(`<div><strong>${escapeHtml(t().xmlPathLabel)}</strong><code class="loc-code" title="${escapeHtml(item.location)}">${escapeHtml(info.cleanLoc)}</code></div>`);
+        }
+        const techHtml = techParts.length
+          ? `<details class="tech-details"><summary>${escapeHtml(t().techDetailsToggle)}</summary><div class="tech-details-body">${techParts.join("")}</div></details>`
+          : "";
+
         return `<tr>
           <td><span class="badge ${cls}">${escapeHtml(sevLabel)}</span></td>
           <td><strong>${escapeHtml(item.id)}</strong></td>
           <td>${escapeHtml(item.stage)}</td>
-          <td>${escapeHtml(friendlyMsg)}${
-          cleanLoc ? `<code class="loc-code" title="${escapeHtml(item.location)}">${escapeHtml(cleanLoc)}</code>` : ""
-        }</td>
+          <td>
+            <div class="finding-title">${escapeHtml(info.title)}</div>
+            ${info.fix ? `<div class="finding-fix"><strong>${escapeHtml(t().howToFixLabel)}</strong> ${escapeHtml(info.fix)}</div>` : ""}
+            ${info.where ? `<div class="finding-meta-row"><span class="finding-where">📍 ${escapeHtml(info.where)}</span></div>` : ""}
+            ${techHtml}
+          </td>
         </tr>`;
       })
       .join("");
