@@ -60,22 +60,38 @@ async function fetchKositRules(localDirArg) {
     return { dir: path.resolve(localDirArg), releaseTag: "local-custom" };
   }
 
+  const headers = {
+    "User-Agent": "KlarXML-Web-Validator-Build/1.0",
+    Accept: "application/vnd.github+json"
+  };
+  if (process.env.GITHUB_TOKEN) {
+    headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
   const apiResp = await fetch(
     "https://api.github.com/repos/itplr-kosit/validator-configuration-xrechnung/releases/latest",
-    { headers: { "User-Agent": "KlarXML-Web-Validator-Build/1.0", Accept: "application/vnd.github+json" } }
+    { headers }
   );
-  if (!apiResp.ok) throw new Error(`GitHub API error: HTTP ${apiResp.status}`);
-  const rel = await apiResp.json();
-  const tag = rel.tag_name || rel.name || "latest";
-  const zipAsset = (rel.assets || []).find(
-    (a) => a.name.toLowerCase().endsWith(".zip") && a.name.toLowerCase().includes("validator-configuration")
-  ) || (rel.assets || []).find((a) => a.name.toLowerCase().endsWith(".zip"));
+  let tag = "2026-08-31";
+  let zipName = "xrechnung-3.0.2-validator-configuration-2026-08-31.zip";
+  let zipUrl = `https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v${tag}/${zipName}`;
 
-  if (!zipAsset) throw new Error(`No ZIP asset found in KoSIT release ${tag}`);
+  if (apiResp.ok) {
+    const rel = await apiResp.json();
+    tag = rel.tag_name || rel.name || tag;
+    const zipAsset = (rel.assets || []).find(
+      (a) => a.name.toLowerCase().endsWith(".zip") && a.name.toLowerCase().includes("validator-configuration")
+    ) || (rel.assets || []).find((a) => a.name.toLowerCase().endsWith(".zip"));
+    if (zipAsset) {
+      zipName = zipAsset.name;
+      zipUrl = zipAsset.browser_download_url;
+    }
+  } else {
+    console.warn(`GitHub API returned HTTP ${apiResp.status}; using direct KoSIT release URL (${tag}).`);
+  }
 
-  const zipPath = path.join(TMP, zipAsset.name);
+  const zipPath = path.join(TMP, zipName);
   const extractDir = path.join(TMP, "kosit");
-  await downloadFile(zipAsset.browser_download_url, zipPath);
+  await downloadFile(zipUrl, zipPath);
   unzipFile(zipPath, extractDir);
   return { dir: extractDir, releaseTag: tag.replace(/^v|^release-/, "") };
 }
